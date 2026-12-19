@@ -1,20 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Setel One Camera Event",
+  "description": "Payload JSON enviado ao endpoint de portaria. A autenticação ocorre exclusivamente pelo header HTTP X-Setel-Camera-Token.",
   "type": "object",
-  "required": ["token"],
+  "additionalProperties": false,
+  "anyOf": [
+    { "required": ["placa"] },
+    { "required": ["face_id"] }
+  ],
   "properties": {
-    "token": {
-      "type": "string",
-      "description": "Token único cadastrado na câmera em SO Camera Portaria."
-    },
     "placa": {
       "type": "string",
+      "minLength": 7,
       "description": "Placa veicular lida por câmera LPR (Mercosul ou padrão antigo)."
     },
     "face_id": {
       "type": "string",
-      "description": "Identificador facial/tag retornado pela controladora."
+      "minLength": 1,
+      "description": "Identificador facial ou tag retornado pela controladora."
     },
     "direcao": {
       "type": "string",

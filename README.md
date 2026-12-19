@@ -2,7 +2,7 @@
 
 Exemplos práticos para conectar câmeras **LPR (leitura de placas)** e **leitores faciais** (Intelbras, Hikvision, Control iD, Dahua ou pontes locais em Python/Node) ao endpoint de controle de acesso do **Setel One**.
 
-> Este repositório reúne apenas clientes de exemplo e contratos JSON públicos. O servidor ERP/SaaS principal é proprietário.
+> Todos os nomes, placas, unidades, tokens e identificadores deste repositório são fictícios e servem apenas para demonstração.
 
 ---
 
@@ -10,25 +10,27 @@ Exemplos práticos para conectar câmeras **LPR (leitura de placas)** e **leitor
 
 - **Método:** `POST`
 - **Endpoint:** `/api/method/setel_ops.condominios_api.receber_evento_camera`
-- **Autenticação:** `token` único por câmera no corpo JSON ou via header `X-Setel-Camera-Token`
+- **Autenticação (Header HTTP obrigatório):**
+
+```http
+X-Setel-Camera-Token: SETEL-CAM-XXXXXXXXXXXX
+```
 
 ### Payload de entrada (JSON)
 
+**Evento LPR (leitura de placa):**
 ```json
 {
-  "token": "SETEL-CAM-XXXXXXXXXXXX",
-  "placa": "QZA-8E21",
+  "placa": "ABC-1D23",
   "direcao": "Entrada",
-  "observacoes": "Leitura LPR Portão Principal"
+  "observacoes": "Leitura LPR no portão principal"
 }
 ```
 
-Para leitores faciais, envie `face_id` no lugar (ou junto) de `placa`:
-
+**Evento de leitor facial:**
 ```json
 {
-  "token": "SETEL-CAM-XXXXXXXXXXXX",
-  "face_id": "FACE-00102",
+  "face_id": "FACE-00001",
   "direcao": "Entrada"
 }
 ```
@@ -42,10 +44,10 @@ Para leitores faciais, envie `face_id` no lugar (ou junto) de `placa`:
     "ok": true,
     "autorizado": true,
     "acionar_rele": true,
-    "morador": "João Paulo Silva",
-    "unidade": "Bloco A · Apto 302",
+    "morador": "Morador de Demonstração",
+    "unidade": "Unidade 000",
     "direcao": "Entrada",
-    "registro": "PORT-2026-0042",
+    "registro": "PORT-2026-0001",
     "status": "Acesso Automático"
   }
 }
@@ -60,7 +62,7 @@ Para leitores faciais, envie `face_id` no lugar (ou junto) de `placa`:
     "acionar_rele": false,
     "motivo": "Placa ou face não cadastrada — alerta enviado à portaria",
     "direcao": "Entrada",
-    "registro": "PORT-2026-0043",
+    "registro": "PORT-2026-0002",
     "status": "Alerta Câmera"
   }
 }
@@ -70,10 +72,10 @@ Para leitores faciais, envie `face_id` no lugar (ou junto) de `placa`:
 
 ## Arquivos incluídos
 
-- [`examples/camera_webhook_client.py`](./examples/camera_webhook_client.py) — Cliente em Python (biblioteca padrão, sem dependências externas) pronto para rodar em Raspberry Pi / mini-PC na guarita.
+- [`examples/camera_webhook_client.py`](./examples/camera_webhook_client.py) — Cliente em Python (biblioteca padrão, sem dependências externas) pronto para rodar em Raspberry Pi ou mini-PC na guarita.
 - [`examples/camera_webhook_client.mjs`](./examples/camera_webhook_client.mjs) — Cliente em Node.js 18+ (`fetch` nativo).
-- [`examples/test_webhook.sh`](./examples/test_webhook.sh) — Script `curl` para teste rápido de placa autorizada e placa desconhecida.
-- [`schemas/camera_event.json`](./schemas/camera_event.json) — JSON Schema do payload esperado.
+- [`examples/test_webhook.sh`](./examples/test_webhook.sh) — Script `curl` para teste rápido de placa cadastrada e placa desconhecida.
+- [`schemas/camera_event.json`](./schemas/camera_event.json) — JSON Schema do corpo da requisição (exigindo `placa` ou `face_id`).
 
 ## Execução rápida
 
@@ -81,8 +83,14 @@ Para leitores faciais, envie `face_id` no lugar (ou junto) de `placa`:
 export SETEL_BASE_URL="https://seu-servidor-setel"
 export SETEL_CAMERA_TOKEN="SETEL-CAM-XXXXXXXXXXXX"
 
-python3 examples/camera_webhook_client.py --placa "QZA-8E21" --direcao "Entrada"
+python3 examples/camera_webhook_client.py --placa "ABC-1D23" --direcao "Entrada"
 ```
+
+## Status
+
+Este repositório contém exemplos de integração e contratos de payload. Ele não contém o código do servidor Setel One nem dados de produção.
+
+Em ambientes reais, utilize HTTPS e mantenha os tokens fora do código e do controle de versão.
 
 ## Licença
 

@@ -1,12 +1,13 @@
 /**
  * Cliente Node.js (18+) para envio de eventos LPR / Facial ao Setel One.
+ * Autenticação feita exclusivamente via header X-Setel-Camera-Token.
  *
  * Uso:
- *   SETEL_BASE_URL=http://127.0.0.1:8080 SETEL_CAMERA_TOKEN=SETEL-CAM-XXXX node examples/camera_webhook_client.mjs QZA-8E21
+ *   SETEL_BASE_URL=https://seu-servidor-setel SETEL_CAMERA_TOKEN=SETEL-CAM-XXXX node examples/camera_webhook_client.mjs ABC-1D23
  */
 const baseUrl = (process.env.SETEL_BASE_URL || "http://127.0.0.1:8080").replace(/\/+$/, "");
 const token = process.env.SETEL_CAMERA_TOKEN || "";
-const placa = process.argv[2] || "QZA-8E21";
+const placa = process.argv[2] || "ABC-1D23";
 const direcao = process.argv[3] || "Entrada";
 
 if (!token) {
@@ -20,7 +21,7 @@ const resp = await fetch(`${baseUrl}/api/method/setel_ops.condominios_api.recebe
     "Content-Type": "application/json",
     "X-Setel-Camera-Token": token,
   },
-  body: JSON.stringify({ token, placa, direcao }),
+  body: JSON.stringify({ placa, direcao }),
 });
 
 const data = await resp.json();

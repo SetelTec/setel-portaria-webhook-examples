@@ -2,9 +2,9 @@
 """Cliente de exemplo (Python stdlib) para enviar eventos de câmera LPR ou leitor facial ao Setel One.
 
 Uso:
-  export SETEL_BASE_URL="http://127.0.0.1:8080"
+  export SETEL_BASE_URL="https://seu-servidor-setel"
   export SETEL_CAMERA_TOKEN="SETEL-CAM-XXXXXXXXXXXX"
-  python3 examples/camera_webhook_client.py --placa QZA-8E21 --direcao Entrada
+  python3 examples/camera_webhook_client.py --placa ABC-1D23 --direcao Entrada
 """
 import argparse
 import json
@@ -19,13 +19,14 @@ ENDPOINT_PATH = "/api/method/setel_ops.condominios_api.receber_evento_camera"
 
 def send_camera_event(base_url: str, token: str, placa: str = "", face_id: str = "", direcao: str = "Entrada", obs: str = "") -> dict:
     url = base_url.rstrip("/") + ENDPOINT_PATH
-    payload = {
-        "token": token,
-        "placa": placa,
-        "face_id": face_id,
-        "direcao": direcao,
-        "observacoes": obs,
-    }
+    payload = {"direcao": direcao}
+    if placa:
+        payload["placa"] = placa
+    if face_id:
+        payload["face_id"] = face_id
+    if obs:
+        payload["observacoes"] = obs
+
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         url,
@@ -44,8 +45,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Envia evento LPR/Facial para o webhook do Setel One")
     parser.add_argument("--url", default=os.getenv("SETEL_BASE_URL", "http://127.0.0.1:8080"))
     parser.add_argument("--token", default=os.getenv("SETEL_CAMERA_TOKEN", ""))
-    parser.add_argument("--placa", default="", help="Placa detectada pela câmera LPR (ex: QZA-8E21)")
-    parser.add_argument("--face-id", default="", help="ID facial detectado pela controladora")
+    parser.add_argument("--placa", default="", help="Placa detectada pela câmera LPR (ex: ABC-1D23)")
+    parser.add_argument("--face-id", default="", help="ID facial detectado pela controladora (ex: FACE-00001)")
     parser.add_argument("--direcao", default="Entrada", choices=["Entrada", "Saída"])
     parser.add_argument("--obs", default="", help="Observação opcional")
     args = parser.parse_args()
