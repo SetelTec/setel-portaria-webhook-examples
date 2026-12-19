@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Setel One Camera Event",
+  "type": "object",
+  "required": ["token"],
+  "properties": {
+    "token": {
+      "type": "string",
+      "description": "Token único cadastrado na câmera em SO Camera Portaria."
+    },
+    "placa": {
+      "type": "string",
+      "description": "Placa veicular lida por câmera LPR (Mercosul ou padrão antigo)."
+    },
+    "face_id": {
+      "type": "string",
+      "description": "Identificador facial/tag retornado pela controladora."
+    },
+    "direcao": {
+      "type": "string",
+      "enum": ["Entrada", "Saída"],
+      "default": "Entrada"
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  }
+}
