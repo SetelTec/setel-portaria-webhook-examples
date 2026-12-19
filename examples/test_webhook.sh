@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="${SETEL_BASE_URL:-http://127.0.0.1:8080}"
+BASE_URL="${SETEL_BASE_URL:-https://seu-servidor-setel}"
 TOKEN="${SETEL_CAMERA_TOKEN:?Defina SETEL_CAMERA_TOKEN antes de rodar}"
 ENDPOINT="${BASE_URL%/}/api/method/setel_ops.condominios_api.receber_evento_camera"
 

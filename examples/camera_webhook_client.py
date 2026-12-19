@@ -43,7 +43,7 @@ def send_camera_event(base_url: str, token: str, placa: str = "", face_id: str =
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Envia evento LPR/Facial para o webhook do Setel One")
-    parser.add_argument("--url", default=os.getenv("SETEL_BASE_URL", "http://127.0.0.1:8080"))
+    parser.add_argument("--url", default=os.getenv("SETEL_BASE_URL", "https://seu-servidor-setel"))
     parser.add_argument("--token", default=os.getenv("SETEL_CAMERA_TOKEN", ""))
     parser.add_argument("--placa", default="", help="Placa detectada pela câmera LPR (ex: ABC-1D23)")
     parser.add_argument("--face-id", default="", help="ID facial detectado pela controladora (ex: FACE-00001)")

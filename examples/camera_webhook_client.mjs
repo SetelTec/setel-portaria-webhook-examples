@@ -5,7 +5,7 @@
  * Uso:
  *   SETEL_BASE_URL=https://seu-servidor-setel SETEL_CAMERA_TOKEN=SETEL-CAM-XXXX node examples/camera_webhook_client.mjs ABC-1D23
  */
-const baseUrl = (process.env.SETEL_BASE_URL || "http://127.0.0.1:8080").replace(/\/+$/, "");
+const baseUrl = (process.env.SETEL_BASE_URL || "https://seu-servidor-setel").replace(/\/+$/, "");
 const token = process.env.SETEL_CAMERA_TOKEN || "";
 const placa = process.argv[2] || "ABC-1D23";
 const direcao = process.argv[3] || "Entrada";
